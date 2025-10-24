@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id               Int       @id @default(autoincrement())
+  title            String
+  description      String?
+  category         String    @default("Personal")
+  dueDate          DateTime? @map("due_date")
+  impact           Impact    @default(Medium)
+  priority         Priority  @default(P2)
+  status           Status    @default(Open)
+  position         Int       @default(0)
+  rawText          String?   @map("raw_text")
+  sourceAudioUrl   String?   @map("source_audio_url")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+  completedAt      DateTime? @map("completed_at")
+
+  @@index([category])
+  @@index([status])
+  @@index([dueDate])
+  @@map("tasks")
+}
+
+enum Impact {
+  Low
+  Medium
+  High
+}
+
+enum Priority {
+  P1
+  P2
+  P3
+}
+
+enum Status {
+  Open
+  Completed
+  Archived
+}
